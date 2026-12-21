@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Үр дүн</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><h1>Үр дүн</h1></header>
+<main class="wide">
+  <p id="msg" class="card" hidden></p>
+  <button id="login">Google-ээр нэвтрэх</button>
+  <section id="setup" class="card" hidden>
+    <label>Ангийн сурагчид (мөр бүрт нэг нэр)<textarea id="names" rows="12"></textarea></label>
+    <button id="create">Анги үүсгэх</button>
+  </section>
+  <section id="results" hidden>
+    <div class="card">Сурагчдад өгөх холбоос:<br><a id="link"></a></div>
+    <div class="card" id="status"></div>
+    <div class="actions"><button id="reload">Шинэчлэх</button><button id="reset">Автоматаар дахин хуваарилах</button><button id="csv">CSV татах</button></div>
+    <div class="card scroll"><table><thead><tr><th>Цол</th><th>Сурагч</th><th>Санал (эхний 3)</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <div class="card" id="left"></div>
+  </section>
+</main>
+<script type="module" src="admin.js"></script>
+</body>
+</html>

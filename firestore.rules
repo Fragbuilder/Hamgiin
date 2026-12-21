@@ -1,0 +1,22 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function admin() {
+      return request.auth != null
+        && request.auth.token.email == "YOUR_EMAIL@gmail.com"
+        && request.auth.token.email_verified == true;
+    }
+    match /classes/{code} {
+      allow get: if true;               // кодтой холбоосоор нэрсийн жагсаалт уншина
+      allow list, write: if admin();
+      match /votes/{voter} {
+        // сурагч бүр нэг л удаа илгээнэ (дахин бичих боломжгүй)
+        allow create: if exists(/databases/$(database)/documents/classes/$(code))
+          && request.resource.data.keys().hasOnly(['picks', 'at'])
+          && request.resource.data.picks is map
+          && request.resource.data.picks.size() <= 27;
+        allow read, delete: if admin();
+      }
+    }
+  }
+}

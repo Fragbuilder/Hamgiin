@@ -1,0 +1,23 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:system-ui,sans-serif;background:#f4f5f8;color:#2d2d2d}
+header{background:#053053;color:#fff;text-align:center;padding:28px 16px}
+header h1{margin:4px 0;color:#e1c27e;font-size:2.2rem}
+header p{margin:0}
+main{max-width:560px;margin:0 auto;padding:16px}
+main.wide{max-width:900px}
+.card{display:block;background:#fff;border-radius:14px;padding:14px 16px;margin:0 0 12px;box-shadow:0 2px 8px #0001;font-weight:600;border:2px solid transparent}
+.card.done{border-color:#c79f49}
+select,textarea{display:block;width:100%;margin-top:8px;padding:10px;font:inherit;font-weight:400;border:1px solid #ccd;border-radius:10px;background:#fff}
+button{font:inherit;font-weight:700;background:#c79f49;color:#fff;border:0;border-radius:10px;padding:11px 20px;cursor:pointer;margin-top:4px}
+button:disabled{opacity:.5}
+.hint{color:#666}
+.bar{position:sticky;bottom:0;display:flex;justify-content:space-between;align-items:center;background:#053053;color:#fff;border-radius:14px;padding:10px 16px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.chip{font-weight:400;font-size:.85rem;background:#053053;padding:5px 10px;margin:6px 4px 0 0}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-weight:400}
+th,td{text-align:left;padding:8px;border-bottom:1px solid #eee}
+td select{margin:0;min-width:160px}
+tr.dup{background:#ffe3e3}
+a{word-break:break-all}

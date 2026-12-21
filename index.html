@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Хамгийн хамгийн — санал асуулга</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><p>7а анги</p><h1>Хамгийн хамгийн</h1><p>Чиний бодлоор хэн нь вэ?</p></header>
+<main>
+  <p id="msg" class="card">Ачаалж байна…</p>
+  <form id="form" hidden>
+    <label class="card">Чиний нэр<select id="me" required></select></label>
+    <p class="hint">Нэг сурагчийг нэг л удаа сонгоно. Мэдэхгүй бол алгасаж болно.</p>
+    <div id="questions"></div>
+    <div class="bar"><span id="count"></span><button>Илгээх</button></div>
+  </form>
+</main>
+<script type="module" src="app.js"></script>
+</body>
+</html>
