@@ -1,9 +1,21 @@
-// Firebase console → Project settings → Your apps → Web app. Энд өөрийнхөө утгыг тавина.
-export const firebaseConfig = {
-  apiKey: "PASTE_API_KEY",
-  authDomain: "PASTE_PROJECT.firebaseapp.com",
-  projectId: "PASTE_PROJECT_ID",
-  appId: "PASTE_APP_ID"
+// Import the functions you need from the SDKs you need
+import { initializeApp } from "firebase/app";
+import { getAnalytics } from "firebase/analytics";
+// TODO: Add SDKs for Firebase products that you want to use
+// https://firebase.google.com/docs/web/setup#available-libraries
+
+// Your web app's Firebase configuration
+// For Firebase JS SDK v7.20.0 and later, measurementId is optional
+const firebaseConfig = {
+  apiKey: "AIzaSyB3TVXAR_rK5OCMQFD0_nuxAkBCeOtHtyE",
+  authDomain: "hamgiin-b84c2.firebaseapp.com",
+  projectId: "hamgiin-b84c2",
+  storageBucket: "hamgiin-b84c2.firebasestorage.app",
+  messagingSenderId: "544667179966",
+  appId: "1:544667179966:web:af341c9c5bb8f30fbfb7ef",
+  measurementId: "G-13YLTWCG8L"
 };
 
-export const TITLES = ["Хөгжилтэй","Гоё инээдэг","Хөөрхөн","Загварлаг","Сэргэлэн","Ухаалаг","Бүтээлч","Нийтэч","Дуу багатай","Яриасаг","Их инээдэг","Их унтдаг","Хоцордог","Хөдөлгөөнтэй","Тайван","Романтик","Өхөөрдөм","Тусч","Харилцаатай","Мэдрэмжтэй","Спортлог","Сельфи их авдаг","Их хоол иддэг","Эерэг энергитэй","Гоё дурсамж бүтээдэг","IT-дээ сайн","Тоглоом сайн тоглодог"];
+// Initialize Firebase
+const app = initializeApp(firebaseConfig);
+const analytics = getAnalytics(app);
