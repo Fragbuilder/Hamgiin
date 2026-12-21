@@ -16,12 +16,18 @@ function fill(select, first) {
 function refresh() {
   const me = $("me").value;
   if (me !== "") selects.forEach(s => { if (s.value === me) s.value = ""; });
-  const used = new Set(selects.map(s => s.value).filter(v => v !== ""));
-  selects.forEach(s => [...s.options].forEach(o => {
-    o.disabled = o.value !== "" && o.value !== s.value && (o.value === me || used.has(o.value));
-  }));
+  // Өөрөөсөө бусад 26 хүүхэд, 27 асуулт: зөвхөн нэг нэрийг хоёр удаа сонгож болно
+  selects.forEach(s => {
+    const times = {};
+    selects.forEach(x => { if (x !== s && x.value !== "") times[x.value] = (times[x.value] || 0) + 1; });
+    const doubled = Object.values(times).some(n => n > 1);
+    [...s.options].forEach(o => {
+      const n = times[o.value] || 0;
+      o.disabled = o.value !== "" && o.value !== s.value && (o.value === me || n > 1 || (n === 1 && doubled));
+    });
+  });
   selects.forEach(s => s.closest(".card").classList.toggle("done", s.value !== ""));
-  $("count").textContent = `${used.size} / ${TITLES.length}`;
+  $("count").textContent = `${selects.filter(s => s.value !== "").length} / ${TITLES.length}`;
 }
 
 async function start() {
@@ -36,6 +42,7 @@ async function start() {
     label.textContent = `#${i + 1} ${title}`;
     const select = document.createElement("select");
     fill(select, "— сонгох —");
+    select.required = true;
     label.append(select);
     $("questions").append(label);
     selects.push(select);
@@ -50,7 +57,7 @@ $("form").addEventListener("submit", async e => {
   e.preventDefault();
   const picks = {};
   selects.forEach((s, i) => { if (s.value !== "") picks[i] = Number(s.value); });
-  if (!Object.keys(picks).length) return alert("Дор хаяж нэг сонголт хийгээрэй.");
+  if (Object.keys(picks).length < TITLES.length) return alert("Бүх асуултад хариулаарай.");
   if (!confirm(`${names[$("me").value]} нэрээр илгээх үү? Дараа нь өөрчлөх боломжгүй.`)) return;
   const button = e.target.querySelector("button");
   button.disabled = true;
